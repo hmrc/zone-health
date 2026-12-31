@@ -3,10 +3,25 @@ import sbt.*
 
 object AppDependencies {
 
-  val hmrcBootstrapVersion = "10.8.0"
-  val hmrcMongoVersion     = "2.13.0"
+  val hmrcBootstrapVersion = "10.10.0"
+  val hmrcMongoVersion     = "2.15.0"
   val mockitoVersion       = "2.2.3"
   val flexmarkVersion      = "0.64.8"
+
+  // Security fixes for transitive dependencies. Remove once upstream libraries catch up.
+  val overrides = Seq(
+    "com.rabbitmq" %  "amqp-client" % "5.39.0",
+    "org.jsoup"    %  "jsoup"       % "1.23.2",
+    "io.opentelemetry" % "opentelemetry-api" % "1.67.0"
+  )
+
+  // Test libraries pulled in by bootstrap-test / play-test that this service does not use.
+  val exclusions = Seq(
+    ExclusionRule("com.github.tomakehurst", "wiremock"),
+    ExclusionRule("io.appium"),
+    ExclusionRule("net.sourceforge.htmlunit"),
+    ExclusionRule("org.apache.maven", "maven-model")
+  )
 
   val compile = Seq(
     "uk.gov.hmrc"       %% "bootstrap-backend-play-30" % hmrcBootstrapVersion,
