@@ -60,4 +60,3 @@ class HealthRepositorySpec extends PlaySpec with GuiceOneServerPerSuite with Bef
     }
   }
 }
-
