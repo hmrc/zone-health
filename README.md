@@ -2,6 +2,16 @@
 
 [![Brought to you by Telemetry Team](https://img.shields.io/badge/MDTP-Telemetry-40D9C0?style=flat&labelColor=000000&logo=gov.uk)](https://confluence.tools.tax.service.gov.uk/display/TEL/Telemetry)
 
+## Table of Contents
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Functionality](#functionality)
+- [Testing](#testing)
+  - [License](#license)
+
+<!-- END doctoc -->
+
 ## Functionality
 This microservice has a health check endpoint that will perform the check(s) defined below.
 1. Insert into and read from a local mongo instance to ensure that connectivity works
@@ -17,7 +27,7 @@ docker-compose up -d
  ✔ Container resources-mongo-1  Started
 
 $ cd ../../..
-$ sbt clean test 
+$ sbt clean test
 ... output omitted ...
 [info] Run completed in 2 seconds, 418 milliseconds.
 [info] Total number of tests run: 10
